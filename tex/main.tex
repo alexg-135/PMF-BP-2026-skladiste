@@ -205,7 +205,7 @@ podataka u tekstualnom prikazu sljedeća:
     \toprule
     Veza  & Atributi \\
     \midrule
-    SeNalaziNa & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
+    JeVrstaRobe & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
     \bottomrule
 \end{tabular}
 \newline
@@ -245,9 +245,9 @@ svakog zakupca te pretraživanje po adresi je po zahtjevu korisnika
 nepotrebno. Stvaranjem entiteta \texttt{ADRESA} bazu podataka možemo 
 nepotrebno preoptimizirati.
 
-\subsubsection{Veza: SeNalaziNa}
+\subsubsection{Veza: JeVrstaRobe}
 
-Svi atributi su atomični, stoga je veza SeNalaziNa u prvoj normalnoj formi.
+Svi atributi su atomični, stoga je veza JeVrstaRobe u prvoj normalnoj formi.
 
 \subsubsection{Relacijska shema u 1NF}
 
@@ -272,7 +272,7 @@ Nakon normalizacije entiteta ZAKUPAC, relacijska shema u 1NF izgleda ovako:
     \toprule
     Veza  & Atributi \\
     \midrule
-    SeNalaziNa & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
+    JeVrstaRobe & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
     \bottomrule
 \end{tabular}
 
@@ -329,9 +329,9 @@ tako da je entitet \texttt{ZAKUPAC} u 3NF.
 TELEFON ima samo jedan ne primarni atribut, \texttt{oib\_ID}, tako da je 
 \texttt{TELEFON} u 3NF.
 
-\subsubsection{Veza: SeNalaziNa}
+\subsubsection{Veza: JeVrstaRobe}
 
-Veza \texttt{SeNalaziNa} nema ne primarnih atributa, tako da je u 3NF.
+Veza \texttt{JeVrstaRobe} nema ne primarnih atributa, tako da je u 3NF.
 
 \subsection{Boyce-Codd-ova normalna forma}
 
@@ -387,7 +387,7 @@ Baza sada zadovoljava sve normalne forme, a relacijska shema u tekstualnom prika
     \toprule
     Veza  & Atributi \\
     \midrule
-    SeNalaziNa & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
+    JeVrstaRobe & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
     \bottomrule
 \end{tabular}
 
