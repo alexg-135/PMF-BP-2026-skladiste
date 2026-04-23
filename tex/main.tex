@@ -1,0 +1,398 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode
+
+\documentclass[12pt]{article} % use larger type; default would be 10pt
+
+\usepackage[utf8]{inputenc} % set input encoding (not needed with XeLaTeX)
+
+%%% Examples of Article customizations
+% These packages are optional, depending whether you want the features they provide.
+% See the LaTeX Companion or other references for full information.
+
+%%% PAGE DIMENSIONS
+\usepackage{geometry} % to change the page dimensions
+\geometry{a4paper} % or letterpaper (US) or a5paper or....
+% \geometry{margins=2in} % for example, change the margins to 2 inches all round
+% \geometry{landscape} % set up the page for landscape
+%   read geometry.pdf for detailed page layout information
+
+\usepackage{graphicx} % support the \includegraphics command and options
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[croatian]{babel}
+
+% \usepackage[parfill]{parskip} % Activate to begin paragraphs with an empty line rather than an indent
+
+%%% PACKAGES
+\usepackage{booktabs} % for much better looking tables
+\usepackage{array} % for better arrays (eg matrices) in maths
+\usepackage{paralist} % very flexible & customisable lists (eg. enumerate/itemize, etc.)
+\usepackage{verbatim} % adds environment for commenting out blocks of text & for better verbatim
+\usepackage{subfig} % make it possible to include more than one captioned figure/table in a single float
+\usepackage{float} % provides the [H] float placement option
+% These packages are all incorporated in the memoir class to one degree or another...
+\usepackage{graphicx}
+\usepackage{amssymb}
+
+%%% HEADERS & FOOTERS
+\usepackage{fancyhdr} % This should be set AFTER setting up the page geometry
+\pagestyle{fancy} % options: empty , plain , fancy
+\renewcommand{\headrulewidth}{0pt} % customise the layout...
+\lhead{}\chead{}\rhead{}
+\lfoot{}\cfoot{\thepage}\rfoot{}
+
+%%% SECTION TITLE APPEARANCE
+\usepackage{sectsty}
+\allsectionsfont{\sffamily\mdseries\upshape} % (See the fntguide.pdf for font help)
+% (This matches ConTeXt defaults)
+
+%%% ToC (table of contents) APPEARANCE
+\usepackage[nottoc,notlof,notlot]{tocbibind} % Put the bibliography in the ToC
+\usepackage[titles,subfigure]{tocloft} % Alter the style of the Table of Contents
+\renewcommand{\cftsecfont}{\rmfamily\mdseries\upshape}
+\renewcommand{\cftsecpagefont}{\rmfamily\mdseries\upshape} % No bold!
+
+\cfoot{
+    \includegraphics[height=0.6cm]{img/a.png}\\
+    \thepage\\
+}
+
+\renewcommand{\contentsname}{Sadržaj}
+
+%%% END Article customizations
+%%% The "real" document content comes below...
+
+\title{Analiza baze podataka: Skladište}
+\author{Alexander Gustovarac}
+\date{Akademska godina 2025/2026}
+
+\newtheorem{napomena}{Napomena}
+
+\newtheorem{definicija}{Definicija}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    
+    \vspace{1cm}
+    
+    {\huge\bfseries Analiza baze podataka: Skladište \par}
+    \vspace{2cm}
+    
+    {\Large Alexander Gustovarac\par}
+    \vspace{1.5cm}
+    
+    {\large Baze podataka \par}
+    {\large Domaća zadaća \par}
+    {\large Akademska godina 2025/2026\par}
+    
+    \vfill
+    
+    \section*{Sažetak}
+    Baza podataka koja može učinkovito poslužiti za potrebe skladišnog prostora.
+    
+\end{titlepage}
+
+\newpage
+
+\section{Sadržaj}
+
+\tableofcontents{}
+
+\newpage
+
+\section{Uvod}
+
+Potrebno je osmisliti i realizirati bazu podataka koja može učinkovito 
+poslužiti za potrebe skladišnog prostora. U fazi analize, utvrđeno je da 
+skladište raspolaže s odredbenom količinom polica na kojima se može 
+skladištiti materijal. Svaka polica je označena šifrom i pojedina roba može 
+zauzeti jednu ili više polica.
+
+Skladišni prostor se iznajmljuje i skladište vodi evidenciju o svom 
+prostoru (zauzetosti), vrsti robe koja je uskladištena, starosti i roku 
+upotrebe (za kvarljivu robu). Na kraju svakog tjedna se radi pregled podataka 
+i provjerava da li postoji roba kojoj ističe rok u sljedećih mjesec dana — u 
+slušaju da postoji — mora se poslati obavijest zakupcu police s informacijom 
+da se robi bliži istek roka upotrebe i da ju mora preuzeti u sljedećih 
+mjesec dana. Također postoji evidencija zakupaca prostora 
+(kojima skladište iznajmljuje police) gdje su uneseni osnovni podaci 0 
+njima (naziv, adresa, kontakt podaci, ...) i ukupan broj polica koje su 
+dosad iznajmili. Osnovni zahtjevi korisnika su sljedeći:
+
+\begin{itemize}
+    \item omogućiti uvid u postojeće stanje: zauzetost i raspoloživost
+    prostora
+    \item omogućiti pregled uskladištene robe kojoj uskoro istječe rok
+    upotrebe — i kojem zakupcu roba pripada
+    \item zakup prostora (polica) u skladištu
+\end{itemize}
+
+\section{Koncepualna shema}
+
+Analizom zahtjeva dobivamo sljedeće entitete i veze: Polica, Roba, 
+VrstaRobe, Zakupac. Te veze: SeNalaziNa, JeVrstaRobe, PripradaZakopcu. 
+Gdje svaka relacija ima svoje atribute.
+
+\subsection{Entiteti, atributi i veze baze podataka}
+
+Imamo sljedeće entitete: Polica, Roba, VrstaRobe, Zakupac. Njihovi atributi 
+su:
+\begin{itemize}
+    \item Polica(Šifra)
+    \item Roba: (Šifra, Naziv, Starost, Ističe, Napomena)
+    \item VrstaRobe: (ID\_VrstaRobe, Naziv, Napomena)
+    \item Zakupac: (OIB, Ime, Prezime, Datum\_rodenja, Adresa, Telefoni, eMail)
+\end{itemize}
+
+Uz navedene entitete i njihove atribute, imamo i veze između njih, te veze 
+imaju svoje atribute. Veze su sljedeće:
+
+\begin{itemize}
+    \item SeNalaziNa: (Šifra, Šifra), 1:N
+    \item JeVrstaRobe: (Šifra, VrstaRobe\_ID), N:N
+    \item PripadaZakupcu: (Šifra, OIB), 1:N
+\end{itemize}
+
+ukupno imamo 4 entiteta i 3 veze.
+
+\subsection{Chenov dijagram}
+
+Iz navedenih entiteta, atributa i veza možemo izraditi Chenov dijagram baze 
+podataka. Dijagram se nalazi na slici \ref{fig:chen_full}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/chen_full.png}
+    \caption{Potpuni Chenov dijagram baze podataka}
+    \label{fig:chen_full}
+\end{figure}
+
+ili u pojednostavljenom obliku tj. bez atributa na slici \ref{fig:chen_reduce}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/chen_reduce.png}
+    \caption{Pojednostavljeni Chenov dijagram baze podataka}
+    \label{fig:chen_reduce}
+\end{figure}
+
+\section{Relacijska shema u tekstualnom prikazu}
+
+Za bolje snalaženje atributi primarnog ključa će biti imenovani u 
+DI\_atribut, a atributi stranog ključa će biti imenovani atribut\_ID. 
+Uz to šifra entiteta Polica će biti imenovana ID\_Polica, a šifra 
+entiteta Roba će biti imenovana ID\_Roba. Te je relacijska shema baze 
+podataka u tekstualnom prikazu sljedeća:
+\newline
+\newline
+\begin{tabular}{ll}
+    \toprule
+    Entitet  & Atributi \\
+    \midrule
+    POLICA & \underline{ID\_polica}, roba\_ID\\
+    ROBA & \underline{ID\_roba}, oib\_ID, naziv, starost, ističe, napomena, \\
+    VRSTAROBE & \underline{ID\_vrstavobe}, naziv, napomena \\
+    ZAKUPAC & \underline{ID\_oib}, ime, prezime, datum\_rodenja, adresa, telefoni, email \\
+    \bottomrule
+\end{tabular}
+\newline
+\newline
+\newline
+\begin{tabular}{ll}
+    \toprule
+    Veza  & Atributi \\
+    \midrule
+    SeNalaziNa & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
+    \bottomrule
+\end{tabular}
+\newline
+\newline
+\newline
+Sada za danu relacijsku shemu možemo provesti normalizaciju.
+
+\subsection{Prva normalna forma}
+
+\begin{definicija}
+    Relacija $R$ je u prvoj normalnoj formi (1NF) ako i samo ako su svi 
+    atributi atomični, tj. nedjeljivi.
+\end{definicija}
+
+\subsubsection{Entitet: POLICA}
+
+Svi atributi su atomični, stoga je entitet POLICA u prvoj normalnoj formi.
+
+\subsubsection{Entitet: ROBA}
+
+Svi atributi su atomični, stoga je entitet ROBA u prvoj normalnoj formi.
+
+\subsubsection{Entitet: VRSTAROBE}
+
+Svi atributi su atomični, stoga je entitet VRSTAROBE u prvoj normalnoj formi.
+
+\subsubsection{Entitet: ZAKUPAC}
+
+Svi atributi su atomični, osim atributa telefoni i adresa, koji može 
+sadržavati više telefonskih brojeva te adresa ima pod kategorije: 
+kučni broj, ulica, grad i dr. Stoga entitet \texttt{ZAKUPAC} nije u prvoj 
+normalnoj formi. Potrebno je stvoriti novi entitet \texttt{TELEFON} koji će 
+sadržavati atribute \texttt{ID\_broj\_telefona}, \texttt{oib\_ID}, te 
+uspostaviti vezu između entiteta \texttt{ZAKUPAC} i \texttt{TELEFON}. 
+Međutim atribut adresa ćemo ostaviti kao atomički, jer je jedinstven za 
+svakog zakupca te pretraživanje po adresi je po zahtjevu korisnika 
+nepotrebno. Stvaranjem entiteta \texttt{ADRESA} bazu podataka možemo 
+nepotrebno preoptimizirati.
+
+\subsubsection{Veza: SeNalaziNa}
+
+Svi atributi su atomični, stoga je veza SeNalaziNa u prvoj normalnoj formi.
+
+\subsubsection{Relacijska shema u 1NF}
+
+Nakon normalizacije entiteta ZAKUPAC, relacijska shema u 1NF izgleda ovako:
+\newline
+\newline
+\begin{tabular}{ll}
+    \toprule
+    Entitet  & Atributi \\
+    \midrule
+    POLICA & \underline{ID\_polica}, roba\_ID\\
+    ROBA & \underline{ID\_roba}, oib\_ID, naziv, starost, ističe, napomena, \\
+    VRSTAROBE & \underline{ID\_vrstavobe}, naziv, napomena \\
+    ZAKUPAC & \underline{ID\_oib}, ime, prezime, datum\_rodenja, adresa, email \\
+    TELEFON & \underline{ID\_broj\_telefona}, oib\_ID, \\
+    \bottomrule
+\end{tabular}
+\newline
+\newline
+\newline
+\begin{tabular}{ll}
+    \toprule
+    Veza  & Atributi \\
+    \midrule
+    SeNalaziNa & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
+    \bottomrule
+\end{tabular}
+
+\subsection{Druga normalna forma}
+
+\begin{definicija}
+    Relacija $R$ je u drugoj normalnoj formi (2NF) ako i samo ako je u prvoj 
+    normalnoj formi i svaki neključni atribut je funkcionalno ovisan o 
+    cijelom primarnom ključu, a ne samo o njegovom dijelu.
+\end{definicija}
+
+Kako svaka relacija ima samo primarni ključ, tada je u drugoj normalnoj 
+formi i svaki neključni atribut je funkcionalno ovisan o cijelom primarnom 
+ključu, a ne samo o njegovom dijelu.
+
+\subsection{Treća normalna forma}
+
+\begin{definicija}
+    Relacija $R$ je u 3NF ako za svaku funkcionalnu ovisnost
+    $X \rightarrow  A$ u $R$, takvu da $A$ nije dio od $X$, te vrijedi: $X$ sadrži
+    ključ za $R$ ili je $A$ primarni atribut.
+\end{definicija}
+
+\subsubsection{Entitet: POLICA}
+
+Entitet \texttt{POLICA} ima samo jedan ne primarni atribut, \texttt{roba\_ID}, tako da je \texttt{POLICA} u 3NF.
+
+\subsubsection{Entitet: ROBA}
+
+Analizirajmo atribute redom:
+\begin{itemize}
+    \item Atribut \texttt{oib\_ID}: ovisi samo o \texttt{ID\_roba}
+    \item Atribut \texttt{naziv}: ovisi samo o \texttt{ID\_roba}
+    \item Atribut \texttt{starost}: ovisi samo o \texttt{ID\_roba}
+    \item Atribut \texttt{istjece}: ovisi samo o \texttt{ID\_roba}
+    \item Atribut \texttt{napomena}: ovisi samo o \texttt{ID\_roba}
+\end{itemize}
+Tako se atribute ne ovisaju od svih ostalih, entitet \texttt{ROBA} je u 3NF.
+
+\subsubsection{Entitet: VRSTAROBE}
+
+Atributi \texttt{naziv} i \texttt{napomena} ovise samo o 
+\texttt{ID\_vrstarobe}, 
+tako da je entitet \texttt{VRSTAROBE} u 3NF.
+
+\subsubsection{Entitet: ZAKUPAC}
+
+Atributi \texttt{ime}, \texttt{prezime}, \texttt{datum\_rodenja}, 
+\texttt{adresa} i \texttt{email} ovise samo o \texttt{ID\_oib}, 
+tako da je entitet \texttt{ZAKUPAC} u 3NF.
+
+\subsubsection{Entitet: TELEFON}
+
+TELEFON ima samo jedan ne primarni atribut, \texttt{oib\_ID}, tako da je 
+\texttt{TELEFON} u 3NF.
+
+\subsubsection{Veza: SeNalaziNa}
+
+Veza \texttt{SeNalaziNa} nema ne primarnih atributa, tako da je u 3NF.
+
+\subsection{Boyce-Codd-ova normalna forma}
+
+\begin{definicija}
+    Relacija $R$ je u Boyce-Codd-ovoj normalnoj formi (BCNF) ako za svaku funkcionalnu 
+    ovisnost $X \rightarrow  A$ u $R$, takvu da $A$ nije dio od $X$, te vrijedi: $X$ 
+    sadrži ključ za $R$.
+\end{definicija}
+
+Slicnim argumentima kao i kod 3NF, kako neključni atributi ovise samo o 
+primarnom ključu, te ne postoji funkcionalna ovisnost 
+između neključnih atributa, baza podataka je u BCNF.
+
+\subsection{Četvrta normalna forma}
+
+\begin{definicija}
+    Relacija $R$ je u četvrtoj normalnoj formi (4NF) ako za svaku višestruku 
+    ovisnost $X \twoheadrightarrow A$ u $R$, takvu da $A$ nije dio od $X$, 
+    te vrijedi: $X$ sadrži ključ za $R$.
+\end{definicija}
+
+Kako baza nema relacije s dvije neovisne višestruke vrijednosti, 
+sve multivrijednosne ovisnosti su razbijene te svaka relacija opisuje 
+jednu stvar. Sve relacije se nalaze u 4NF.
+
+\subsection{Normalizirana relacijska shema u tekstualnom prikazu}
+
+U procesu normalizacije baze podataka, stvorili smo novi entitet 
+\texttt{TELEFON} koji je povezan s entitetom \texttt{ZAKUPAC} preko 
+atributa \texttt{oib\_ID}. Jedino nisamo razbili entitet \texttt{ZAKUPAC}
+na dva entiteta, jer atribut adresa smo ostavili kao atomički, te 
+ne postoji potreba za pretraživanje po adresi. Tim postupkom smo bazu 
+podataka ostavili dovoljno normaliziranom.
+
+Baza sada zadovoljava sve normalne forme, a relacijska shema u tekstualnom prikazu izgleda ovako:
+\newline
+\newline
+\begin{tabular}{ll}
+    \toprule
+    Entitet  & Atributi \\
+    \midrule
+    POLICA & \underline{ID\_polica}, roba\_ID\\
+    ROBA & \underline{ID\_roba}, oib\_ID, naziv, starost, ističe, napomena, \\
+    VRSTAROBE & \underline{ID\_vrstavobe}, naziv, napomena \\
+    ZAKUPAC & \underline{ID\_oib}, ime, prezime, datum\_rodenja, adresa, email \\
+    TELEFON & \underline{ID\_broj\_telefona}, oib\_ID, \\
+    \bottomrule
+\end{tabular}
+\newline
+\newline
+\newline
+\begin{tabular}{ll}
+    \toprule
+    Veza  & Atributi \\
+    \midrule
+    SeNalaziNa & \underline{roba\_ID}, \underline{vrstarobe\_ID} \\ 
+    \bottomrule
+\end{tabular}
+
+% \section{Česti upiti na bazu podataka}
+% \section{SQL}
+% \section{Zaključak}
+
+\end{document}
