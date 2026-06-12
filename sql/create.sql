@@ -1,0 +1,49 @@
+DROP DATABASE IF EXISTS skladiste;
+CREATE DATABASE skladiste;
+
+USE skladiste;
+
+CREATE TABLE ZAKUPAC(
+    ID_oib VARCHAR(11) PRIMARY KEY NOT NULL,
+    ime VARCHAR(255) NOT NULL,
+    prezime VARCHAR(255) NOT NULL,
+    datum_rodenja DATE NOT NULL,
+    adresa VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE TELEFON(
+    ID_broj_telefona VARCHAR(13) PRIMARY KEY NOT NULL,
+    oib_ID VARCHAR(11) NOT NULL,
+    FOREIGN KEY (oib_ID) REFERENCES ZAKUPAC(ID_oib)
+);
+
+CREATE TABLE VRSTAROBE(
+    ID_vrstarobe INT(11) PRIMARY KEY NOT NULL,
+    naziv VARCHAR(255) NOT NULL,
+    napomena VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE ROBA(
+    ID_roba INT(11) PRIMARY KEY NOT NULL,
+    oib_ID VARCHAR(11) NOT NULL,
+    starost INT(11) NOT NULL,
+    istice DATE NOT NULL,
+    napomena VARCHAR(255) NOT NULL,
+    FOREIGN KEY (oib_ID) REFERENCES ZAKUPAC(ID_oib)
+);
+
+CREATE TABLE POLICA(
+    ID_police INT(11) PRIMARY KEY NOT NULL,
+    roba_ID INT(11) NOT NULL,
+    FOREIGN KEY (roba_ID) REFERENCES ROBA(ID_roba)
+);
+
+CREATE TABLE JeVrstaRobe(
+
+    roba_ID INT(11) NOT NULL,
+    vrstarobe_ID INT(11) NOT NULL,
+    PRIMARY KEY (roba_ID, vrstarobe_ID),
+    FOREIGN KEY (roba_ID) REFERENCES ROBA(ID_roba),
+    FOREIGN KEY (vrstarobe_ID) REFERENCES VRSTAROBE(ID_vrstarobe)
+);

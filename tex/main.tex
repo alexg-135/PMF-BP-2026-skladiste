@@ -58,6 +58,28 @@
     \thepage\\
 }
 
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=SQL,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=5pt,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false
+}
+
+\usepackage{hyperref}
+
+\usepackage{changepage}
+
 \renewcommand{\contentsname}{Sadržaj}
 
 %%% END Article customizations
@@ -391,8 +413,426 @@ Baza sada zadovoljava sve normalne forme, a relacijska shema u tekstualnom prika
     \bottomrule
 \end{tabular}
 
-% \section{Česti upiti na bazu podataka}
-% \section{SQL}
-% \section{Zaključak}
+\section{SQL}
+
+\begin{napomena}
+    Sve naredbe se mogu nači na GitHub repozitoriju projekta u podmapi \texttt{sql}: \url{https://github.com/alexg-135/PMF-BP-2026-skladiste}
+\end{napomena}
+
+\subsection{SQL za stvaranje baze podatak}
+
+Sljedeći \texttt{SQL} (Listing \ref{lst:baza}) služi za stvaranje baze podataka, te svih tablica i veza između njih.
+
+\lstinputlisting[
+    language=SQL,
+    breaklines=true,
+    caption={SQL za kreiranje baze},
+    label={lst:baza}
+]{../sql/create.sql}
+
+\subsection{SQL za primjer tesnih podataka za bazu podataka}
+
+Sljedeći \texttt{SQL} (Listing \ref{lst:test_data}) služi za unos testnih podataka u bazu podataka.
+
+\lstinputlisting[
+    language=SQL,
+    breaklines=true,
+    caption={SQL za unos testnih podataka},
+    label={lst:test_data}
+]{../sql/test_data.sql}
+
+Time je baza podataka popunjena  testnim podacima, te je spremna za izvođenje 
+SQL upita nad bazom podataka kao primjer. Sadršaj baze je prikazan u tablicama 
+\ref{tab:zakupac}, \ref{tab:roba}, \ref{tab:polica},  \ref{tab:vrstarobe}, \ref{tab:telefon} i \ref{tab:je_vrsta_robe}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        ID\_oib & ime & prezime & datum\_rodenja & adresa & email \\
+        \hline
+        11223344556 & Domagoj  & Vidović & 1981-02-16 & Heinzelova 30, Zagreb    & dom... \\
+        12345678901 & Ana      & Horvat   & 1985-03-14 & Ilica 12, Zagreb           & ana... \\
+        23456789012 & Ivan     & Kovačić & 1990-07-22 & Maksimirska 45, Zagreb  & iva... \\
+        34567890123 & Maja     & Novak    & 1978-11-05 & Vukovarska 88, Split       & maj... \\
+        45678901234 & Tomislav & Perić & 1995-01-30 & Trg bana 3, Osijek        & tom... \\
+        56789012345 & Lucija   & Blažević & 1988-09-18 & Ribarska 7, Rijeka  & luc... \\
+        67890123456 & Marko    & Šimić & 1972-04-25 & Zvonimirova 22, Zadar  & mar... \\
+        78901234567 & Petra    & Jurić & 1999-12-01 & Frankopanska 5, Varaždin & pet... \\
+        89012345678 & Josip    & Marić & 1965-06-10 & Draškovićeva 9, Zagreb & jos... \\
+        90123456789 & Ivana    & Knežević & 1993-08-27 & Šenoina 14, Sl. Brod & iva... \\
+        \hline
+    \end{tabular}
+    \caption{Tablica ZAKUPAC}
+    \label{tab:zakupac}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        ID\_robq & oib\_ID & starost & istice & napomena \\
+        \hline
+        101 & 12345678901 & 2 & 2026-12-31 & Laptop računala - serija A \\
+        102 & 12345678901 & 1 & 2027-06-30 & Monitori 24 inča \\
+        103 & 23456789012 & 5 & 2025-09-15 & Kauci i fotelje \\
+        104 & 34567890123 & 0 & 2026-03-01 & Zamrznuta riba - paleta \\
+        105 & 45678901234 & 3 & 2026-07-20 & Zimske jakne - veličine S-XL \\
+        106 & 56789012345 & 4 & 2025-11-30 & Bušilice i odvijači - set \\
+        107 & 67890123456 & 1 & 2028-01-01 & Ugovori 2024.\ - arhiva \\
+        108 & 78901234567 & 2 & 2027-03-15 & Pametni telefoni - serija B \\
+        109 & 89012345678 & 6 & 2025-07-01 & Blagovaonski stolovi \\
+        110 & 90123456789 & 0 & 2026-10-10 & Konzervirano voće - paleta \\
+        111 & 11223344556 & 1 & 2027-09-01 & Ljetne majice - veličine M-XXL \\
+        112 & 12345678901 & 3 & 2026-05-31 & Električni alati - set premium \\
+        \hline
+    \end{tabular}
+    \caption{Tablica ROBA}
+    \label{tab:roba}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        ID\_police & roba\_ID \\
+        \hline
+        1001 & 101 \\
+        1002 & 102 \\
+        1003 & 103 \\
+        1004 & 104 \\
+        1005 & 105 \\
+        1006 & 106 \\
+        1007 & 107 \\
+        1008 & 108 \\
+        1009 & 109 \\
+        1010 & 110 \\
+        1011 & 111 \\
+        1012 & 112 \\
+        \hline
+    \end{tabular}
+    \caption{Tablica POLICA}
+    \label{tab:polica}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        ID\_vrstarobe & naziv & napomena \\
+        \hline
+        1 & Elektronika     & Osjetljivo na vlagu i statički elektricitet \\
+        2 & Namještaj   & Kabasta roba, potreban viličar \\
+        3 & Prehrambeno     & Kontrola temperature obvezna \\
+        4 & Odjeća      & Čuvati odvojeno od vlage \\
+        5 & Alat i strojevi & Teška roba, max 500~kg/polica \\
+        6 & Dokumentacija   & Povjerljivi materijali, zaštićen pristup \\
+        \hline
+    \end{tabular}
+    \caption{Tablica VRSTAROBE}
+    \label{tab:vrstarobe}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        ID\_broj\_telefona & oib\_ID \\
+        \hline
+        +385911122334 & 11223344556 \\
+        +385911234567 & 12345678901 \\
+        +385921234567 & 12345678901 \\
+        +385912345678 & 23456789012 \\
+        +385923456789 & 34567890123 \\
+        +385934567890 & 45678901234 \\
+        +385945678901 & 56789012345 \\
+        +385956789012 & 56789012345 \\
+        +385967890123 & 67890123456 \\
+        +385978901234 & 78901234567 \\
+        +385989012345 & 89012345678 \\
+        +385990123456 & 89012345678 \\
+        +385901234567 & 90123456789 \\
+        \hline
+    \end{tabular}
+    \caption{Tablica TELEFON}
+    \label{tab:telefon}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        roba\_ID & vrstarobe\_ID \\
+        \hline
+        101 & 1 \\
+        102 & 1 \\
+        103 & 2 \\
+        104 & 3 \\
+        105 & 4 \\
+        106 & 5 \\
+        107 & 6 \\
+        108 & 1 \\
+        109 & 2 \\
+        110 & 3 \\
+        111 & 4 \\
+        112 & 5 \\
+        112 & 1 \\
+        106 & 1 \\
+        \hline
+    \end{tabular}
+    \caption{Tablica JeVrstaRobe}
+    \label{tab:je_vrsta_robe}
+\end{table}
+
+\subsection{SQL upiti nad bazu podataka}
+
+\subsubsection{Upit 1: Broj polica po zakupcu}
+
+Popis svih zakupaca zajedno s brojem polica koje svaki trenutno zauzima u 
+skladištu. Rezultat prikazuje ime, prezime i email zakupca te ukupan broj 
+njegovih polica, sortiran od zakupca s najviše polica prema najmanjem.
+
+Spaja tablice \texttt{ZAKUPAC} > \texttt{ROBA} (preko \texttt{oib\_ID}) > 
+POLICA (preko \texttt{roba\_ID}). Nakon spajanja grupira sve retke po 
+zakupcu (\texttt{GROUP BY} na primarnom ključu i imenu/prezimenu) te 
+broji koliko polica pripada svakom zakupcu pomoću \texttt{COUNT(*)}. 
+\texttt{ORDER BY} osigurava da su najprostraniji zakupci na vrhu.
+
+\lstinputlisting[
+    language=SQL,
+    breaklines=true,
+    caption={Upit 1: Broj polica po zakupcu},
+    label={lst:query_1}
+]{../sql/query_1.sql}
+
+Za dane testne podatke, rezultat upita je prikazan u tablici \ref{tab:query_1}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        ID\_oib & ime & prezime & email & broj\_polica \\
+        \hline
+        12345678901 & Ana      & Horvat   & ana.horvat@gmail.com       & 3 \\
+        34567890123 & Maja     & Novak    & maja.novak@net.hr          & 1 \\
+        89012345678 & Josip    & Marić    & josip.maric@gmail.com      & 1 \\
+        45678901234 & Tomislav & Perić    & tomislav.peric@outlook.com & 1 \\
+        90123456789 & Ivana    & Knežević & ivana.knezevic@yahoo.com   & 1 \\
+        11223344556 & Domagoj  & Vidović  & domagoj.vidovic@net.hr     & 1 \\
+        56789012345 & Lucija   & Blažević & lucija.blazevic@gmail.com  & 1 \\
+        67890123456 & Marko    & Šimić    & marko.simic@inet.hr        & 1 \\
+        23456789012 & Ivan     & Kovačić  & ivan.kovacic@yahoo.com     & 1 \\
+        78901234567 & Petra    & Jurić    & petra.juric@hotmail.com    & 1 \\
+        \hline
+    \end{tabular}
+    \caption{Rezultat upita 1: Broj polica po zakupcu}
+    \label{tab:query_1}
+\end{table}
+
+\subsubsection{Upit 2: Roba kojoj uskoro ističe rok ili joj je istekao}
+
+Pregled robe kojoj rok upotrebe ističe unutar sljedećih 30 dana ili je već 
+istekao. Za svaki takav artikl prikazuje se šifra robe, napomena o robi, 
+datum isteka, ime i prezime zakupca te njegov email tj. upravo podaci potrebni 
+za slanje tjedne obavijesti zakupcu.
+
+Spaja tablice \texttt{ROBA} i \texttt{ZAKUPAC} (\texttt{JOIN} 
+po \texttt{oib\_ID} = \texttt{ID\_oib}). Klauzula \texttt{WHERE} 
+filtrira samo retke gdje je datum isteka između današnjeg dana 
+(\texttt{CURDATE()}) i današnjeg dana uvećanog za 30 dana 
+(\texttt{CURDATE() + INTERVAL 30 DAY}) ili retke gdje je datum isteka 
+ispod današnjeg dana (\texttt{CURDATE()}). Rezultat je sortiran po 
+datumu isteka uzlazno kako bi najhitnije stavke bile na vrhu.
+
+\lstinputlisting[
+    language=SQL,
+    breaklines=true,
+    caption={Upit 2: Roba kojoj uskoro ističe rok ili joj je istekao},
+    label={lst:query_2}
+]{../sql/query_2.sql}
+
+Za dane testne podatke, rezultat upita je prikazan u tablici \ref{tab:query_2}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        ID\_robe & opis\_robe & datum\_isteka & ime & prezime & email \\
+        \hline
+        110 & Konzervirano voće - paleta     & 2025-06-24 & Ivana  & Knežević & iv...  \\
+        109 & Blagovaonski stolovi           & 2025-07-01 & Josip  & Marić    & jo...  \\
+        103 & Kauči i fotelje                & 2025-09-15 & Ivan   & Kovačić  & iv...  \\
+        106 & Bušilice i odvijači - set      & 2025-11-30 & Lucija & Blažević & luc... \\
+        104 & Zamrznuta riba - paleta        & 2026-03-01 & Maja   & Novak    & ma...  \\
+        112 & Električni alati - set premium & 2026-05-31 & Ana    & Horvat   & an...  \\
+        \hline
+    \end{tabular}
+    \caption{Rezultat upita 2: Roba kojoj uskoro ističe rok ili joj je istekao}
+    \label{tab:query_2}
+\end{table}
+
+\subsubsection{Upit 3: Zauzetost skladišta po vrsti robe}
+
+Statistika zauzetosti skladišta po vrsti robe: za svaku vrstu robe 
+prikazuje naziv vrste, ukupan broj artikala te ukupan broj polica koje 
+ta vrsta zauzima. Daje uvid u to koja vrsta robe najviše opterećuje skladišni 
+prostor.
+
+Spaja četiri tablice: \texttt{VRSTAROBE} > \texttt{JeVrstaRobe} > \texttt{ROBA}
+> \texttt{POLICA}. Koristi \texttt{LEFT JOIN} prema \texttt{POLICA} kako bi 
+vrste robe bez dodijeljenih polica i dalje bile prikazane (s 0). Grupira po 
+vrsti robe (\texttt{GROUP BY}) i agregira \texttt{COUNT} funkcijama:
+\begin{itemize}
+    \item \texttt{COUNT(DISTINCT ROBA.ID\_robe)} broji jedinstvene artikle
+    \item \texttt{COUNT(POLICA.ID\_police)} broji sve police te vrste
+\end{itemize}
+Rezultat je sortiran po broju polica silazno.
+
+\lstinputlisting[
+    language=SQL,
+    breaklines=true,
+    caption={Upit 3: Zauzetost skladišta po vrsti robe},
+    label={lst:query_3}
+]{../sql/query_3.sql}
+
+Za dane testne podatke, rezultat upita je prikazan u tablici \ref{tab:query_3}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        ID\_vrstarobe & vrsta\_robe & broj\_artikala & broj\_polica \\
+        \hline
+        1 & Elektronika     & 5 & 5 \\
+        2 & Namještaj       & 2 & 2 \\
+        3 & Prehrambeno     & 2 & 2 \\
+        4 & Odjeća          & 2 & 2 \\
+        5 & Alat i strojevi & 2 & 2 \\
+        6 & Dokumentacija   & 1 & 1 \\
+        \hline
+    \end{tabular}
+    \caption{Rezultat upita 3: Zauzetost skladišta po vrsti robe}
+    \label{tab:query_3}
+\end{table}
+\subsubsection{Upit 4: Zakupci s nadprosječnim brojem polica}
+
+Popis zakupaca koji u skladištu imaju VIŠE od prosječnog broja polica po 
+zakupcu. Rezultat prikazuje identifikacijske i kontakt podatke zakupca te 
+njegov stvarni broj polica, korisno za procjenu tko su najveći korisnici 
+skladišta.
+
+Vanjski upit spaja \texttt{ZAKUPAC} > \texttt{ROBA} > \texttt{POLICA} i grupira 
+po zakupcu (isti princip kao Upit 1). Ugniježđeni \texttt{SELECT} u klauzuli 
+\texttt{HAVING} samostalno računa prosječan broj polica po zakupcu:
+\begin{itemize}
+    \item unutarnji upit agregira police po svakom zakupcu;
+    \item \texttt{AVG()} toga daje ukupni prosjek
+\end{itemize}
+\texttt{HAVING} zatim zadržava samo zakupce čiji je 
+\texttt{COUNT(POLICA.ID\_police)} veći od tog prosjeka.
+
+\lstinputlisting[
+    language=SQL,
+    breaklines=true,
+    caption={Upit 4: Zakupci s nadprosječnim brojem polica},
+    label={lst:query_4}
+]{../sql/query_4.sql}
+
+Za dane testne podatke, rezultat upita je prikazan u tablici \ref{tab:query_4}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        ID\_oib & ime & prezime & email & broj\_polica \\
+        \hline
+        12345678901 & Ana & Horvat & ana.horvat@gmail.com & 3 \\
+        \hline
+    \end{tabular}
+    \caption{Rezultat upita 4: Zakupci s nadprosječnim brojem polica}
+    \label{tab:query_4}
+\end{table}
+
+\subsubsection{Upit 5: Potpuni pregled svih polica}
+
+Detaljan pregled svake police u skladištu: šifra police, šifra i napomena robe 
+koja je na njoj, datum isteka, starost robe, ime i prezime zakupca te popis 
+vrsta robe (spojenih u jedan string). Prikazuje potpuno stanje zauzetosti 
+svakog mjesta u skladištu.
+
+Spaja sve relevantne tablice: \texttt{POLICA} > \texttt{ROBA} > \texttt{ZAKUPAC},
+te dodatno \texttt{ROBA} > \texttt{JeVrstaRobe} > \texttt{VRSTAROBE} za nazive 
+vrsta. Ugniježđeni korelirani \texttt{SELECT} u \texttt{SELECT} listi za svaki
+redak police izvršava poseban upit koji dohvaća sve nazive vrsta robe za tu 
+konkretnu robu i spaja ih funkcijom \texttt{GROUP\_CONCAT} u jedan string 
+razdvojen zarezima. Rezultat je sortiran po šifri police uzlazno.
+
+\lstinputlisting[
+    language=SQL,
+    breaklines=true,
+    caption={Upit 5: Potpuni pregled svih polica},
+    label={lst:query_5}
+]{../sql/query_5.sql}
+
+Za dane testne podatke, rezultat upita je prikazan u tablici \ref{tab:query_5}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|l|}
+        \hline
+         p & r & opis\_r & rok\_u & g & ime & prezime & vrste\_r \\
+        \hline
+        1001 & 101 & Lapto... & 2026-12-31 & 2 & Ana      & Horvat   & Elektronika                  \\
+        1002 & 102 & Monit... & 2027-06-30 & 1 & Ana      & Horvat   & Elektronika                  \\
+        1003 & 103 & Kauči... & 2025-09-15 & 5 & Ivan     & Kovačić  & Namještaj                    \\
+        1004 & 104 & Zamrz... & 2026-03-01 & 0 & Maja     & Novak    & Prehrambeno                  \\
+        1005 & 105 & Zimsk... & 2026-07-20 & 3 & Tomislav & Perić    & Odjeća                       \\
+        1006 & 106 & Bušil... & 2025-11-30 & 4 & Lucija   & Blažević & Alat i strojevi, Elektronika \\
+        1007 & 107 & Ugovo... & 2028-01-01 & 1 & Marko    & Šimić    & Dokumentacija                \\
+        1008 & 108 & Pamet... & 2027-03-15 & 2 & Petra    & Jurić    & Elektronika                  \\
+        1009 & 109 & Blago... & 2025-07-01 & 6 & Josip    & Marić    & Namještaj                    \\
+        1010 & 110 & Konze... & 2025-06-24 & 0 & Ivana    & Knežević & Prehrambeno                  \\
+        1011 & 111 & Ljetn... & 2027-09-01 & 1 & Domagoj  & Vidović  & Odjeća                       \\
+        1012 & 112 & Elekt... & 2026-05-31 & 3 & Ana      & Horvat   & Alat i strojevi, Elektronika \\
+        \hline
+    \end{tabular}
+    \caption{Rezultat upita 5: Potpuni pregled svih polica}
+    \label{tab:query_5}
+\end{table}
+
+\section{Zaključak}
+
+U sklopu ovog rada provedena je analiza, modeliranje i implementacija baze 
+podataka za upravljanje skladišnim prostorom. Na temelju zadanih zahtjeva 
+identificirani su ključni entiteti, njihovi atributi te veze među njima, nakon 
+čega je izrađena konceptualna i relacijska shema baze podataka.
+
+Posebna pažnja posvećena je procesu normalizacije. Analizom relacija utvrđeno 
+je da početni model nije u potpunosti zadovoljavao zahtjeve prve normalne forme
+zbog mogućnosti pohrane više telefonskih brojeva za jednog zakupca. Uvođenjem 
+zasebnog entiteta TELEFON uklonjena je ta nepravilnost te je baza uspješno 
+dovedena do četvrte normalne forme i Boyce-Coddove normalne forme. Time su 
+smanjene mogućnosti pojave redundantnih podataka i anomalija prilikom unosa, 
+izmjene i brisanja podataka.
+
+Nakon definiranja relacijske sheme izrađena je SQL implementacija baze podataka 
+s primjerom testnih podataka. Također su razvijeni upiti koji 
+pokrivaju najvažnije funkcionalne zahtjeve sustava, uključujući pregled 
+zauzetosti skladišta, identifikaciju robe kojoj uskoro ističe rok trajanja, 
+analizu iskorištenosti prostora prema vrsti robe, pronalaženje najvećih 
+zakupaca te potpuni pregled svih polica i njihove pripadajuće robe.
+
+Dobiveno rješenje omogućuje učinkovito vođenje evidencije o skladišnom prostoru,
+zakupcima i uskladištenoj robi te pruža kvalitetnu osnovu za daljnje proširenje 
+sustava. U budućnosti bi se baza mogla nadograditi funkcionalnostima za 
+automatsko slanje obavijesti zakupcima, evidenciju povijesti zakupa, 
+praćenje slobodnih kapaciteta u stvarnom vremenu te integraciju s aplikacijama 
+za upravljanje skladišnim poslovanjem.
+
+\section{Vanjeske poveznice}
+
+\begin{itemize}
+    \item GitHub repozitorij projekta: \url{https://github.com/alexg-135/PMF-BP-2026-skladiste}
+\end{itemize}
 
 \end{document}

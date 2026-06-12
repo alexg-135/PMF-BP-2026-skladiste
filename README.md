@@ -22,7 +22,18 @@ Cijela domaća zadaća se nalazi na [PDF](/BP-dz1.pdf).
 
 ### 2. domaća zadaća
 
-*
+Druga domaća zadaća tiče se fizičkog oblikovanja i korištenja baze podataka. Koristeći radnu okolinu s vježbi (```MySQL```) realizirajte u vašoj osobnoj bazi onu bazu koju ste osmislili u prvoj domaćoj zadaći. Tablice u vašoj bazi moraju imati bar 50 redaka (ukupno).
+
+Dalje je potrebno pripremiti 5 upita od kojih:
+ - Barem 3 moraju koristiti podatke iz dviju ili više tablica;
+ - Barem 1 mora koristiti podatke iz tri ili više tablica;
+ - Barem 2 moraju sadržavati klauzulu ```GROUP BY```;
+ - Barem 2 moraju sadržavati ugniježdene ```SELECT``` upite.
+
+Za svaki je upit potrebno pripremiti i:
+ - Opis što upit vraća, tj. što predstavlja tablica koju računa;
+ - Sam upit, tj. SQL naredbu;
+ - Opis kako upit radi, tj. kako računa izlaznu tablicu.
 
 ## Baza podataka - zahtjev
 
@@ -34,6 +45,39 @@ Skladišni prostor se iznajmljuje i skladište vodi evidenciju o svom prostoru (
 - omogućiti pregled uskladištene robe kojoj uskoro istječe rok upotrebe — i kojem zakupcu roba pripada
 - zakup prostora (polica) u skladištu
 
+## SQL
+
+```SQL``` naredbe za stvaranje podataka i tesne podatke mogu se naći u mapi [```sql```](./sql/) i u samome dokumentu analize baze.
+
 ## Analiza baze podataka: Skladište
 
-*
+Konačna analiza nalazi se u [Analiza baze podataka - skladište](./AG2026%20-%20Analiza%20baze%20podataka%20-%20skladiste.pdf). Dobivenog iz [LaTeX dokumenta](/tex/main.tex). 
+
+## Zaključak
+
+U sklopu ovog rada provedena je analiza, modeliranje i implementacija baze 
+podataka za upravljanje skladišnim prostorom. Na temelju zadanih zahtjeva 
+identificirani su ključni entiteti, njihovi atributi te veze među njima, nakon 
+čega je izrađena konceptualna i relacijska shema baze podataka.
+
+Posebna pažnja posvećena je procesu normalizacije. Analizom relacija utvrđeno 
+je da početni model nije u potpunosti zadovoljavao zahtjeve prve normalne forme
+zbog mogućnosti pohrane više telefonskih brojeva za jednog zakupca. Uvođenjem 
+zasebnog entiteta TELEFON uklonjena je ta nepravilnost te je baza uspješno 
+dovedena do četvrte normalne forme i Boyce-Coddove normalne forme. Time su 
+smanjene mogućnosti pojave redundantnih podataka i anomalija prilikom unosa, 
+izmjene i brisanja podataka.
+
+Nakon definiranja relacijske sheme izrađena je SQL implementacija baze podataka 
+s primjerom testnih podataka. Također su razvijeni upiti koji 
+pokrivaju najvažnije funkcionalne zahtjeve sustava, uključujući pregled 
+zauzetosti skladišta, identifikaciju robe kojoj uskoro ističe rok trajanja, 
+analizu iskorištenosti prostora prema vrsti robe, pronalaženje najvećih 
+zakupaca te potpuni pregled svih polica i njihove pripadajuće robe.
+
+Dobiveno rješenje omogućuje učinkovito vođenje evidencije o skladišnom prostoru,
+zakupcima i uskladištenoj robi te pruža kvalitetnu osnovu za daljnje proširenje 
+sustava. U budućnosti bi se baza mogla nadograditi funkcionalnostima za 
+automatsko slanje obavijesti zakupcima, evidenciju povijesti zakupa, 
+praćenje slobodnih kapaciteta u stvarnom vremenu te integraciju s aplikacijama 
+za upravljanje skladišnim poslovanjem.
